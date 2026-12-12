@@ -1,4 +1,4 @@
-![Middle Queue. Save the video. Skip the tab. A torn-paper collage layers Hokusai’s wave and Michelangelo’s painted hands over a forest-green and gold masthead.](docs/hero.jpg)
+![Middle Queue. Save the video. Skip the tab. A thick marker arrow cuts across a packed collage of Japanese woodblock prints, European paintings, and Egyptian artifacts.](docs/hero.jpg)
 
 # Middle Queue
 
@@ -53,7 +53,8 @@ npx --yes web-ext lint --source-dir extension
 
 ## Cover artwork
 
-The collage borrows the woodblock cuts, Bodoni titles, and painting details from my Japan and Renaissance lock-in edits.
+The collage pulls from my Japan, Myth, and Egypt lock-in edits.
 
-- Katsushika Hokusai’s [*The Great Wave*](https://www.metmuseum.org/art/collection/search/45434) and [*Red Fuji*](https://www.metmuseum.org/art/collection/search/36490) via The Met.
-- Michelangelo’s [*The Creation of Adam*](https://commons.wikimedia.org/wiki/File:Creaci%C3%B3n_de_Ad%C3%A1n.jpg) via Wikimedia Commons.
+- **Japan** · Hokusai’s [*The Great Wave*](https://www.metmuseum.org/art/collection/search/45434) and [*Red Fuji*](https://www.metmuseum.org/art/collection/search/36490), and Hiroshige’s [*Night Rain at Karasaki*](https://www.metmuseum.org/art/collection/search/36531) and [*Moonlit Night at Miyanokoshi*](https://www.metmuseum.org/art/collection/search/56677).
+- **Myth** · Michelangelo’s [*The Creation of Adam*](https://commons.wikimedia.org/wiki/File:Creaci%C3%B3n_de_Ad%C3%A1n.jpg), Rembrandt’s [*Portrait of Marten Soolmans*](https://www.rijksmuseum.nl/en/collection/object/Portrait-of-Marten-Soolmans--8e1e37eae253bf0f528928483b8ca933), and Vermeer’s [*Girl with a Pearl Earring*](https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/).
+- **Egypt** · The Met’s [*Papyrus of Amenhotep*](https://www.metmuseum.org/art/collection/search/554676), [*Inner Coffin of Nephthys*](https://www.metmuseum.org/art/collection/search/558155), [*Wedjat Eye Amulet*](https://www.metmuseum.org/art/collection/search/547767), and [*Winged Scarab*](https://www.metmuseum.org/art/collection/search/551777).
