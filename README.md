@@ -1,45 +1,59 @@
-![Middle Queue. Save the video. Skip the tab. A diagram shows a middle mouse click adding a video to the queue.](docs/hero.png)
+![Middle Queue. Save the video. Skip the tab. A torn-paper collage layers Hokusai’s wave and Michelangelo’s painted hands over a forest-green and gold masthead.](docs/hero.jpg)
 
 # Middle Queue
 
-Middle-click a recommendation in the YouTube watch sidebar to save it without opening a new tab. Pick a video from your queue when you actually want to watch it.
+**Middle-click a YouTube recommendation to save it without opening a new tab.** A small browser extension for Zen and Firefox.
 
-## Why it exists
+[Install](#install-in-zen-or-firefox) · [Use the queue](#use-the-queue) · [Export to Obsidian](#export-to-obsidian)
 
-I kept middle-clicking YouTube recommendations while watching another video. It was easier than going through the Watch Later menu, and suddenly I had fifty tabs sitting in Zen. Middle Queue keeps that same gesture and stores the link locally. The video loads when you choose to open it.
+I’d open a recommendation in the background, then another, then another. By the time I sat down to do schoolwork, I had fifty YouTube tabs in Zen. I wanted to keep the middle-click habit and choose what to watch later.
 
-## Try it in Zen or Firefox
+## Use the queue
 
-1. Download this repository via **Code → Download ZIP** and extract it, or clone it with `git clone https://github.com/0Aleksander/middle-queue.git`.
-2. Open `about:debugging#/runtime/this-firefox` in Zen or Firefox (Firefox 142 or newer).
-3. Click **Load Temporary Add-on**, then select `extension/manifest.json`.
-4. Reload any open YouTube pages. On a video watch page, middle-click a recommendation in the sidebar. A small message confirms the save.
-5. Open **Middle Queue** from the toolbar or the Extensions menu. Click a title to watch it or **Remove** to take it out of the queue.
+1. **Save.** Middle-click a video recommendation in the sidebar while watching YouTube. A small message confirms the save.
+2. **Watch.** Open Middle Queue from the toolbar or the Extensions menu. Click a title to open it.
+3. **Clear a spot.** Click **Remove** to take a video out of the queue. Saving the same video twice keeps one entry.
 
-Hold **Shift** while middle-clicking to let the browser handle the click as usual. The temporary install ends when the browser restarts. Export anything you want to keep before removing the extension.
+Hold **Shift** while middle-clicking to let the browser open the recommendation as usual.
 
-<img src="docs/queue.png" width="390" alt="Middle Queue popup with three saved videos and Obsidian export controls.">
+<img src="docs/queue.png" width="390" alt="The actual Middle Queue popup with three saved videos, a Remove button beside each one, and controls to append to Obsidian or copy Markdown.">
 
-## Take your queue to Obsidian
+## Install in Zen or Firefox
 
-Open **Export queue** in the popup. Enter a vault name if you want to target a specific vault, then pick **Append to Obsidian**. Obsidian creates or appends to a note named **Middle Queue**, with the videos as a Markdown checklist. Your browser may ask permission to open Obsidian.
+Use Zen or Firefox 142 or newer. This is a temporary installation for trying the extension from source.
 
-Each export adds a snapshot of the current queue. Saved videos stay in the browser queue until you remove them. Use **Copy Markdown** to paste the same checklist into a note of your choice. Copy also works when the queue is too large for a single Obsidian link.
+1. Choose **Code → Download ZIP** and extract it, or run `git clone https://github.com/0Aleksander/middle-queue.git`.
+2. Paste `about:debugging#/runtime/this-firefox` into the browser address bar.
+3. Choose **Load Temporary Add-on**, then select `extension/manifest.json`.
+4. Reload any YouTube pages you already had open.
+
+The browser unloads the temporary add-on when you restart. Export the queue before removing the extension if you want to keep a copy. [Mozilla’s temporary installation guide](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/)
+
+## Export to Obsidian
+
+Open **Export queue** in the popup. Choose **Append to Obsidian** to add a Markdown checklist to a note named **Middle Queue**. Enter a vault name if you want to target a specific vault. The browser may ask permission to open Obsidian.
+
+Each append adds a snapshot of the current list. Use **Copy Markdown** to put the checklist in a different note or to export a list that’s too large for the Obsidian link. Exporting leaves your saved videos in the browser queue. [Obsidian URI documentation](https://obsidian.md/help/uri)
 
 ## How it works
 
-The content script handles unmodified middle-clicks on standard video links in the YouTube watch sidebar. The background script serializes saves and removals, and deduplicates by video ID. The popup reads the queue from local browser storage.
+The content script recognizes standard video links in the desktop YouTube watch sidebar. It hands the title and video ID to the background script, which serializes updates and deduplicates entries. The popup reads the queue from local browser storage.
 
-Middle Queue requests access to desktop YouTube pages to recognize the sidebar and read recommendation titles. It uses local storage for the queue and vault preference, and clipboard access for **Copy Markdown**. It has no account, server, analytics, or API key. It sends a queue snapshot to Obsidian only when you choose **Append to Obsidian**.
+Middle Queue uses YouTube access to capture the recommendation, local storage for the queue and vault preference, and clipboard access for **Copy Markdown**. It has no account, analytics, or server. It passes a snapshot to Obsidian when you choose **Append to Obsidian**.
 
 ## Development
 
-The extension uses plain HTML, CSS, and JavaScript. Load `extension/manifest.json` through the browser debugger. After editing a content script, reload both the add-on and the YouTube page.
+The extension uses plain HTML, CSS, and JavaScript. After changing a content script, reload both the add-on in the browser debugger and the YouTube page.
 
-Run Mozilla's extension linter from the repo root.
+Run Mozilla’s linter from the repo root.
 
 ```sh
 npx --yes web-ext lint --source-dir extension
 ```
 
-See [Mozilla’s temporary installation guide](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) and [Obsidian’s URI documentation](https://obsidian.md/help/uri).
+## Cover artwork
+
+The collage borrows the woodblock cuts, Bodoni titles, and painting details from my Japan and Renaissance lock-in edits.
+
+- Katsushika Hokusai’s [*The Great Wave*](https://www.metmuseum.org/art/collection/search/45434) and [*Red Fuji*](https://www.metmuseum.org/art/collection/search/36490) via The Met.
+- Michelangelo’s [*The Creation of Adam*](https://commons.wikimedia.org/wiki/File:Creaci%C3%B3n_de_Ad%C3%A1n.jpg) via Wikimedia Commons.
