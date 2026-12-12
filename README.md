@@ -1,4 +1,4 @@
-![Middle Queue. Save the video. Skip the tab. A mouse with a glowing scroll wheel sits below three video cards.](docs/hero.jpg)
+![Middle Queue. Save the video. Skip the tab. A diagram shows a middle mouse click adding a video to the queue.](docs/hero.png)
 
 # Middle Queue
 
