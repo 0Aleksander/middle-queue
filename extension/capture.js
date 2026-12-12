@@ -32,7 +32,9 @@ window.addEventListener("auxclick", async (event) => {
   event.stopImmediatePropagation();
 
   const card = link.closest(recommendationCard);
-  const titleNode = card?.querySelector("#video-title, .yt-lockup-metadata-view-model__title");
+  const titleNode = card?.querySelector(
+    "#video-title, .ytLockupMetadataViewModelTitle, .yt-lockup-metadata-view-model__title",
+  );
   const title = titleNode?.textContent.trim() || link.getAttribute("title") ||
     link.getAttribute("aria-label") || link.textContent.trim();
 
