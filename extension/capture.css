@@ -1,0 +1,14 @@
+.middle-queue-toast {
+  position: fixed;
+  z-index: 2147483647;
+  right: 24px;
+  bottom: 24px;
+  padding: 12px 16px;
+  border: 1px solid #ffb57d;
+  border-radius: 12px;
+  color: #fff3e8;
+  background: #251912;
+  box-shadow: 0 6px 24px #0006;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  pointer-events: none;
+}

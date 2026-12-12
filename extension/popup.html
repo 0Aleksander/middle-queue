@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Middle Queue</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icons/queue.svg" alt="" width="42" height="42">
+    <div><h1>Middle Queue</h1><p id="count"></p></div>
+  </header>
+  <main>
+    <section id="empty" hidden>
+      <h2>Your queue is empty</h2>
+      <p>Middle-click a recommendation beside the video you’re watching on YouTube.</p>
+    </section>
+    <ul id="queue" aria-label="Saved videos"></ul>
+  </main>
+  <footer>
+    <details id="export" hidden>
+      <summary>Export queue</summary>
+      <label for="vault">Obsidian vault name <span>(optional)</span></label>
+      <input id="vault" type="text" placeholder="Use the active vault" maxlength="160" autocomplete="off">
+      <div class="actions">
+        <a id="obsidian">Append to Obsidian</a>
+        <button id="copy" type="button">Copy Markdown</button>
+      </div>
+      <p class="hint" id="export-hint">Adds a snapshot to the Middle Queue note.</p>
+    </details>
+    <p id="status" role="status"></p>
+  </footer>
+</body>
+</html>

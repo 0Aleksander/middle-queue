@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Middle Queue",
+  "version": "0.1.0",
+  "description": "Middle-click a YouTube sidebar recommendation to save it without opening a tab.",
+  "icons": { "48": "icons/queue.svg", "96": "icons/queue.svg" },
+  "action": {
+    "default_title": "Middle Queue",
+    "default_icon": "icons/queue.svg",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "clipboardWrite"],
+  "background": { "scripts": ["background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["capture.js"],
+      "css": ["capture.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "middle-queue@0aleksander.github",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
